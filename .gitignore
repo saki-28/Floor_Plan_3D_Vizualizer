@@ -12,7 +12,8 @@ coverage/
 
 # The trained model's weights (CubiCasa5k is non-commercial; copied in with npm run model:install)
 # and the onnxruntime-web runtime files (copied from node_modules when the app starts or builds)
-/public/models/
+/public/models/*
+!/public/models/floorplan3d_walls.onnx
 /public/ort/
 
 # Training: generated Kaggle bundle and Python caches

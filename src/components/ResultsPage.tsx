@@ -184,7 +184,7 @@ export const ResultsPage: React.FC = () => {
             with theirs.
           </li>
           <li>
-            Image to plan can use the trained model when its weights file is present; the file is not in the repository. CubiCasa5k may only be used for
+            Image to plan can use the trained model with the included weights. CubiCasa5k may only be used for
             non-commercial work, and so may the model. Times per plan were measured on different hardware ({rules.msPerPlan} ms CPU, {model.msPerPlan} ms GPU).
           </li>
         </ul>

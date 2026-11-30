@@ -127,7 +127,7 @@ export const ImagePipelineLab: React.FC<{ onOpenIn3D?: (plan: FloorPlanDataset) 
     method === 'rules'
       ? 'Steps written by hand: threshold, clean-up, lines. Quick, but double lines, hatching and text can mislead them.'
       : model.status === 'loading'
-        ? `Getting the model${model.total ? `: ${megabytes(model.loaded)} of ${megabytes(model.total)} MB` : ''}…`
+        ? `Loading the trained model${model.total ? `: ${megabytes(model.loaded)} of ${megabytes(model.total)} MB` : ''}…`
         : modelProgress && running
           ? `Looking at the image: part ${Math.min(modelProgress.done + 1, modelProgress.total)} of ${modelProgress.total}…`
           : modelStage
@@ -140,7 +140,7 @@ export const ImagePipelineLab: React.FC<{ onOpenIn3D?: (plan: FloorPlanDataset) 
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 max-w-3xl">
           <h1 className="text-[22px] font-semibold leading-7">Image to plan</h1>
-          <p className="num mt-1 text-[15px] leading-6 text-muted">{finding}</p>
+          <p className="num mt-1 text-[15px] leading-6 text-muted">{model.status === 'loading' && method === 'model' ? methodNote : finding}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {running && run && <Loader2 className="h-4 w-4 animate-spin text-muted" aria-label="Running" />}

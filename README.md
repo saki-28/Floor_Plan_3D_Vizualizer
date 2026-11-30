@@ -44,7 +44,7 @@ Measured on the 400 test plans of [CubiCasa5k](https://zenodo.org/records/261354
 | Door and window IoU | not found | 74.5% |
 | Plans where it does better | | 395 of 400 |
 
-Image to plan can use either: pick **Rules** or **Trained model** in its side panel. The model runs in your browser (on the graphics card through WebGPU, otherwise on the processor) and also finds doors and windows. Its weights are not in this repository, so copy them in once from a training run: `npm run model:install -- data/models/<run>` (they go to `public/models/`, which git ignores). `npm run check:model -- --run data/models/<run>` checks the browser's way of running it against the PyTorch predictions.
+Image to plan can use either: pick **Rules** or **Trained model** in its side panel. The model runs in your browser (on the graphics card through WebGPU, otherwise on the processor) and also finds doors and windows. The repository includes the weights in `public/models/`. To install weights from another training run, use `npm run model:install -- data/models/<run>`. `npm run check:model -- --run data/models/<run>` checks the browser's way of running it against the PyTorch predictions.
 
 > **Not 100% accurate.** FloorPlan3D is a student project, offered as it is and without any warranty. Detected walls can be missing, misplaced or extra, and the size of an uploaded plan is a guess. We have tried our best to make it good, and every result can be checked and fixed in Edit plan. Compare a model with the real plan before relying on its walls or measurements; you use it at your own risk.
 
@@ -138,7 +138,7 @@ python3 training/check_onnx.py --run data/models/<run>                          
 
 ## Data and licences
 
-- **CubiCasa5k** (Kalervo et al., SCIA 2019) is licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and the same holds for a model trained on it. The dataset and the trained weights are not in this repository; the app shows scores only.
+- **CubiCasa5k** (Kalervo et al., SCIA 2019) is licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and the same holds for a model trained on it. The repository includes the trained weights and evaluation scores. The dataset is distributed separately.
 - The test plans in `public/test-plans` are drawn by our own code (`npm run gen:test-plans`), with their true walls known.
 - Libraries: OpenCV.js (Apache 2.0), KaTeX (MIT), React (MIT), lucide icons (ISC).
 - This repository does not have a licence file yet, so default copyright applies to the code; ask the authors before reusing it.

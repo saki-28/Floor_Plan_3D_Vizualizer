@@ -82,7 +82,7 @@ export function loadWallModel(): Promise<void> {
         resolve();
       } else if (reply.type === 'missing') {
         setState({ status: 'missing' });
-        reject(new Error('its file is not in this copy of the app (the weights are not in the repository; the README says how to add them).'));
+        reject(new Error('the deployed model file could not be found.'));
       } else {
         const message = reply.type === 'error' ? reply.message : 'The model could not be loaded.';
         setState({ status: 'failed', message });
